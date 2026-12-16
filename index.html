@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Let’s Learn English! – My Town &amp; Homes</title>
+<meta name="claude:search" content="Aplikasi web belajar kosakata Bahasa Inggris untuk anak SD, adaptasi tema Look 1: Things for School, Toys, People, My Family, Eat and Drink, My Body, Homes, My Town, On the Farm, My Clothes, Beach Vacations, Free Time, dan Colors. Anak membuka flashcard bersuara, bermain Odd-One-Out dan Dengar &amp; Pilih, lalu mengumpulkan bintang. Tampilan pastel ceria dengan gambar emoji besar. Mirip aplikasi flashcard dan kuis kosakata anak.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6e9; --ink:#3b3358; --card:#ffffff; --muted:#7a7196;
+  --pink:#ffc9dd; --blue:#bfe3ff; --mint:#c4f1d6; --yellow:#ffe8a3; --lilac:#dccfff; --peach:#ffd7bd;
+  --good:#7ddba0; --bad:#ff9f9f; --line:#3b3358;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#2a2542;--ink:#fff4e0;--card:#3b3560;--muted:#c3badf;--line:#fff4e0;
+  --pink:#7a4a66;--blue:#43628a;--mint:#3f7a62;--yellow:#8a7436;--lilac:#5e4d96;--peach:#8a5a42}
+}
+:root[data-theme="dark"]{--bg:#2a2542;--ink:#fff4e0;--card:#3b3560;--muted:#c3badf;--line:#fff4e0;
+  --pink:#7a4a66;--blue:#43628a;--mint:#3f7a62;--yellow:#8a7436;--lilac:#5e4d96;--peach:#8a5a42}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:"Fredoka","Nunito","Varela Round","Trebuchet MS",ui-rounded,system-ui,sans-serif;font-size:18px}
+#app{max-width:980px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:clamp(30px,6vw,48px);margin:8px 0 4px;text-align:center;font-weight:700}
+h2{font-size:clamp(22px,4vw,30px);margin:8px 0;font-weight:600}
+p.sub{text-align:center;color:var(--muted);margin:0 0 16px}
+.btn{font:inherit;font-weight:600;font-size:clamp(18px,3vw,22px);color:var(--ink);background:var(--yellow);
+  border:3px solid var(--line);border-radius:22px;padding:14px 22px;cursor:pointer;min-height:56px;
+  box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn:focus-visible,.card:focus-visible{outline:4px solid #4f8cff;outline-offset:3px}
+.btn.mint{background:var(--mint)}.btn.pink{background:var(--pink)}.btn.blue{background:var(--blue)}.btn.lilac{background:var(--lilac)}
+.btn.sel{background:var(--good)}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:12px 0}
+.unit{flex:1 1 240px;max-width:340px;padding:18px 14px;text-align:center}
+.unit .big{font-size:48px;display:block;line-height:1.1}
+.unit{position:relative}.bdg{position:absolute;top:2px;right:8px;font-size:30px}.mini{display:block;font-size:14px;font-weight:400}
+.grid .unit{max-width:none;padding:14px 8px;font-size:clamp(16px,2.6vw,20px)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default;background:var(--card)}
+.modes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:10px}
+.modes .btn{text-align:left;display:flex;gap:12px;align-items:center}
+.modes .ico{font-size:42px}
+.modes small{display:block;font-weight:400;font-size:15px;color:var(--ink);opacity:.8}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.grid.g4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.card{font:inherit;color:var(--ink);cursor:pointer;border:3px solid var(--line);border-radius:26px;padding:14px 8px 12px;
+  text-align:center;background:var(--c,var(--card));box-shadow:0 5px 0 var(--line);position:relative;transition:transform .1s}
+.card:hover{transform:translateY(-3px)}
+.card .pic{font-size:clamp(60px,12vw,92px);line-height:1.1;display:block}
+.card .pic .asset-art{width:1em;height:1em;object-fit:contain;vertical-align:-.1em}
+.unit-art{display:inline-block;width:1.35em;height:1.35em;object-fit:contain;vertical-align:middle}
+.unit .big .unit-art{width:1em;height:1em}
+.card .w{font-size:clamp(20px,3.6vw,26px);font-weight:600;display:block;margin-top:4px}
+.card.hide .w{visibility:hidden}
+.bounce{animation:bounce .6s}
+@keyframes bounce{0%{transform:scale(1)}25%{transform:scale(1.18) rotate(-4deg)}50%{transform:scale(.92) rotate(3deg)}75%{transform:scale(1.08)}100%{transform:scale(1)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.card.ok{background:var(--good)!important}.card.no{background:var(--bad)!important}
+.card:disabled{cursor:default}.card:disabled:hover{transform:none}
+.fb{margin:16px auto;padding:14px 18px;border:3px dashed var(--line);border-radius:20px;background:var(--card);max-width:700px;text-align:center;min-height:60px}
+.speaker{font-size:64px;width:130px;height:130px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;padding:0}
+.center{text-align:center}
+.stars{font-size:40px;letter-spacing:4px}
+.fly{position:fixed;pointer-events:none;font-size:34px;z-index:50;animation:fly 1.2s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(360deg);opacity:0}}
+.trophy{font-size:96px;animation:bounce 1.2s infinite}
+@media(prefers-reduced-motion:reduce){.bounce,.shake,.trophy{animation:none}.fly{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== DATA: tambah materi baru cukup dengan satu baris D(...) + satu baris UN ===== */
+const W={},P=["--blue","--mint","--pink","--yellow","--lilac","--peach"];
+const svg=b=>`<svg viewBox="0 0 64 64" width="1em" height="1em" style="vertical-align:-.1em" stroke="#3b3358" stroke-width="3" stroke-linejoin="round">${b}</svg>`;
+const SKIRT=svg('<path d="M24 10h16l14 44H10z" fill="#ff8fb8"/>'),SAND=svg('<path d="M4 54c8-24 18-34 28-34s20 10 28 34z" fill="#ffd978"/>');
+function D(u,g,list){list.forEach(([t,id,e],i)=>{W[u+t]={t,id,e,u,g,c:P[i%6]}})}
+D("5","body",[["Leg","Kaki (tungkai)","🦵"],["Foot","Telapak kaki","🦶"],["Mouth","Mulut","👄"],["Eye","Mata","👁️"],["Head","Kepala","🙂"],["Ear","Telinga","👂"],["Arm","Lengan","💪"],["Hand","Tangan","✋"]]);
+D("6","room",[["Bathroom","Kamar mandi","🛁"],["Bedroom","Kamar tidur","🌙"],["Kitchen","Dapur","🍳"],["Living room","Ruang tamu","🛋️"]]);
+D("6","thing",[["Bed","Tempat tidur","🛏️"],["Cabinet","Lemari","🗄️"],["Shower","Pancuran","🚿"],["TV","Televisi","📺"]]);
+D("7","town",[["Library","Perpustakaan","📚"],["Park","Taman","🌳"],["Playground","Taman bermain",'<img class="asset-art" src="playground.svg" alt="">'],["Store","Toko","🏪"],["Street","Jalan","🛣️"],["Swimming pool","Kolam renang","🏊"],["Town center","Pusat kota","⛲"],["Zoo","Kebun binatang","🦁"]]);
+D("8","animal",[["Bee","Lebah","🐝"],["Bird","Burung","🐦"],["Chicken","Ayam","🐔"],["Cow","Sapi","🐄"],["Dog","Anjing","🐶"],["Donkey","Keledai",'<img class="asset-art" src="donkey.png" alt="donkey">'],["Duck","Bebek","🦆"],["Sheep","Domba","🐑"]]);
+D("8","person",[["Farmer","Petani","🧑‍🌾"]]);
+D("9","clothes",[["Dress","Gaun","👗"],["Jeans","Celana jin","👖"],["Pants","Celana pendek","🩳"],["Shirt","Kemeja","👔"],["Shoes","Sepatu","👟"],["Skirt","Rok",SKIRT],["Socks","Kaus kaki","🧦"],["T-shirt","Kaus","👕"]]);
+D("11","beach",[["Beach","Pantai","🏖️"],["Beach ball","Bola pantai","🏐"],["Boat","Perahu","⛵"],["Ice cream","Es krim","🍦"],["Sand","Pasir",SAND],["Sandcastle","Istana pasir","🏰"],["Ocean","Laut","🌊"],["Shell","Kerang","🐚"],["Sun hat","Topi pantai","👒"]]);
+D("12","act",[["Fly a kite","Menerbangkan layang-layang","🪁"],["Make a cake","Membuat kue","🎂"],["Paint a picture","Melukis gambar","🎨"],["Play a game","Bermain game","🎮"],["Play soccer","Bermain sepak bola","⚽"],["Read a book","Membaca buku","📖"],["Sing a song","Menyanyikan lagu","🎤"],["Write a story","Menulis cerita","✍️"]]);
+D("c","color",[["Red","Merah","🔴"],["Orange","Jingga","🟠"],["Yellow","Kuning","🟡"],["Green","Hijau","🟢"],["Blue","Biru","🔵"],["Purple","Ungu","🟣"],["Brown","Cokelat","🟤"],["Black","Hitam","⚫"]]);
+const ERASER=svg('<rect x="6" y="20" width="52" height="26" rx="6" fill="#ff9ec4"/><rect x="6" y="20" width="18" height="26" rx="6" fill="#8fd3ff"/>'),CASE=svg('<rect x="4" y="18" width="56" height="30" rx="12" fill="#b8f0c8"/><path d="M12 33h40" stroke-dasharray="4 4"/>');
+D("1","school",[["Bag","Tas","🎒"],["Book","Buku","📕"],["Crayon","Krayon","🖍️"],["Eraser","Penghapus",ERASER],["Pen","Pulpen","🖊️"],["Pencil","Pensil","✏️"],["Pencil case","Kotak pensil",'<img class="asset-art" src="pencilcase.png" alt="pencil case">'],["Ruler","Penggaris","📏"]]);
+D("2","toy",[["Ball","Bola","🏀"],["Bat","Pemukul","🏏"],["Doll","Boneka","🪆"],["Game","Permainan","🎲"],["Kite","Layang-layang","🪁"],["Plane","Pesawat","✈️"],["Teddy bear","Boneka beruang","🧸"],["Train","Kereta api","🚂"]]);
+D("3","person",[["Boy","Anak laki-laki","👦"],["Girl","Anak perempuan","👧"],["Student","Murid","🧑‍🎓"],["Classmate","Teman sekelas","👫"],["Friend","Teman","🧑‍🤝‍🧑"],["Man","Laki-laki dewasa","👨"],["Woman","Perempuan dewasa","👩"],["Teacher","Guru","🧑‍🏫"]]);
+D("4","family",[["Grandpa","Kakek","👴"],["Grandma","Nenek","👵"],["Dad","Ayah","👨‍🦱"],["Mom","Ibu","👩‍🦰"],["Uncle","Paman","🧔"],["Aunt","Bibi","👱‍♀️"],["Baby","Bayi","👶"],["Me","Aku","🙋"],["Cousin","Sepupu","🧒"]]);
+D("10","food",[["Banana","Pisang","🍌"],["Bread","Roti","🍞"],["Candy","Permen","🍬"],["Lemon","Lemon","🍋"],["Milk","Susu","🥛"],["Potato","Kentang","🥔"],["Rice","Nasi","🍚"],["Tomato","Tomat","🍅"],["Water","Air putih","💧"]]);
+const GS={school:"benda sekolah",toy:"mainan",family:"anggota keluarga",food:"makanan atau minuman",town:"tempat di kota",room:"ruangan di rumah",thing:"benda di rumah",body:"bagian tubuh",animal:"hewan",person:"orang",clothes:"pakaian",beach:"hal di pantai",act:"kegiatan",color:"warna"};
+const UN={"1":{name:"Things for School",e:"🎒"},"2":{name:"Toys",e:"🧸"},"3":{name:"People",e:'<img class="unit-art" src="people.svg" alt="">'},"4":{name:"My Family",e:"👨‍👩‍👧"},"10":{name:"Eat and Drink",e:"🍎"},"5":{name:"My Body",e:"🧍"},"6":{name:"Homes",e:"🏠"},"7":{name:"My Town",e:"🏙️"},"8":{name:"On the Farm",e:"🚜"},"9":{name:"My Clothes",e:"👕"},"11":{name:"Beach Vacations",e:"🏖️"},"12":{name:"Free Time",e:"🪁"},c:{name:"Colors",e:"🌈"}};
+const ORDER=["1","2","3","4","5","6","7","8","9","10","11","12","c"],CL=["blue","pink","mint","lilac","yellow"];
+const $=s=>document.querySelector(s), app=$("#app");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const keys=u=>Object.keys(W).filter(k=>W[k].u==u);
+let unit="7", speed=.9;
+/* ---------- progres (tersimpan di browser/HP ini) ---------- */
+const KEY="lookKosakata.v1";let PR={};
+try{PR=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){PR={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(PR))}catch(e){}};
+const best=(u,m)=>(PR[u]&&PR[u][m])||0;
+function rec(u,m,st){PR[u]=PR[u]||{};if(st>(PR[u][m]||0))PR[u][m]=st;save()}
+function badge(u){const o=best(u,"odd"),l=best(u,"listen");
+ if(o==3&&l==3)return"🥇";if(o>=2&&l>=2)return"🥈";if(o||l)return"🥉";return PR[u]&&PR[u].learn?"🌱":""}
+const stars=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+
+/* ---------- suara ---------- */
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==="en-US"&&/Samantha|Google US|Aria|Jenny|Female/i.test(x.name))||v.find(x=>x.lang==="en-US")||v.find(x=>x.lang.startsWith("en"))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(text,rate){
+  if(!("speechSynthesis" in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||speed;u.pitch=1.1;if(voice)u.voice=voice;
+  speechSynthesis.speak(u);
+}
+let ac;
+function tone(freqs,dur=.14,type="triangle"){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+   const t=ac.currentTime+i*dur;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);
+   g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02)})}catch(e){}
+}
+const happy=()=>tone([523,659,784,1047]), oops=()=>tone([300,220],.18,"sine"), win=()=>tone([523,659,784,659,784,1047,1319],.15);
+function burst(el){
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<12;i++){const s=document.createElement("span");s.className="fly";s.textContent=["⭐","🌟","✨"][i%3];
+   s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",(Math.random()*320-160)+"px");s.style.setProperty("--dy",(Math.random()*-260-20)+"px");
+   document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}
+}
+const cardHTML=(k,extra="")=>`<button class="card ${extra}" data-k="${k}" style="--c:var(${W[k].c})"><span class="pic" aria-hidden="true">${W[k].e}</span><span class="w">${W[k].t}</span></button>`;
+
+/* ---------- menu ---------- */
+function menu(){
+  speechSynthesis&&speechSynthesis.cancel();
+  app.innerHTML=`
+  <h1> Let’s Learn English!</h1>
+  <p class="sub">Belajar kosakata seru • Look 1</p>
+  <h2 class="center">1. Pilih materi</h2>
+  <div class="grid">${ORDER.map((u,i)=>UN[u]?`<button class="btn unit ${CL[i%5]}" data-u="${u}"><span class="big">${UN[u].e}</span>${u=="c"?"":"Unit "+u+"<br>"}${UN[u].name}<span class="mini">${best(u,"odd")+best(u,"listen")>0?(best(u,"odd")+best(u,"listen"))+"/6 ⭐":"Belum main"}</span><span class="bdg">${badge(u)}</span></button>`:`<button class="btn unit" disabled><span class="big">🔒</span>Unit ${u}<br>Segera hadir</button>`).join("")}</div><p class="center"><button class="btn" id="rst" style="font-size:15px;min-height:44px;padding:8px 16px">🗑️ Hapus progres</button></p>`;
+  $("#rst").onclick=function(){if(this.dataset.s){PR={};save();menu()}else{this.dataset.s=1;this.textContent="Yakin? Tekan lagi untuk hapus"}};
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{unit=b.dataset.u;modeScreen()});
+}
+function modeScreen(){
+  speechSynthesis&&speechSynthesis.cancel();
+  app.innerHTML=`<div class="top"><button class="btn" id="back">⬅ Ganti Materi</button></div>
+  <h1>${UN[unit].e} ${unit=="c"?"":"Unit "+unit+": "}${UN[unit].name}</h1>
+  <h2 class="center">2. Pilih cara bermain</h2>
+  <div class="modes">
+    <button class="btn mint" data-m="learn"><span class="ico">🃏</span><span>Belajar Kosakata<small>Kartu bergambar + suara</small></span></button>
+    <button class="btn pink" data-m="odd"><span class="ico">🔍</span><span>Game 1: Odd-One-Out<small>Cari yang janggal • ${stars(best(unit,"odd"))}</small></span></button>
+    <button class="btn lilac" data-m="listen"><span class="ico">👂</span><span>Game 2: Dengar &amp; Pilih<small>Dengar lalu pilih gambarnya • ${stars(best(unit,"listen"))}</small></span></button>
+  </div>`;
+  $("#back").onclick=menu;
+  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>({learn,odd:()=>startGame("odd"),listen:()=>startGame("listen")})[b.dataset.m]());
+}
+const topbar=(extra="")=>`<div class="top"><button class="btn" id="home">⬅ Mode</button><span class="pill">${UN[unit].e} ${UN[unit].name}</span>${extra}</div>`;
+
+/* ---------- flashcards ---------- */
+function learn(){
+  let last=null;rec(unit,"learn",1);
+  app.innerHTML=`${topbar()}
+  <h2 class="center">Klik kartu untuk mendengar kata!</h2>
+  <div class="row">
+    <button class="btn blue" id="again">🔊 Dengarkan Lagi</button>
+    <button class="btn ${speed==.9?"sel":"yellow"}" data-s=".9">🐇 Normal</button>
+    <button class="btn ${speed==.5?"sel":"yellow"}" data-s=".5">🐢 Pelan</button>
+  </div>
+  <div class="grid" id="g">${keys(unit).map(k=>cardHTML(k)).join("")}</div>
+  <div class="fb" id="fb">Pilih satu kartu 👆</div>`;
+  $("#home").onclick=modeScreen;
+  $("#again").onclick=()=>last&&say(W[last].t);
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{speed=+b.dataset.s;learn()});
+  app.querySelectorAll(".card").forEach(c=>c.onclick=()=>{
+    last=c.dataset.k;say(W[last].t);c.classList.remove("bounce");void c.offsetWidth;c.classList.add("bounce");
+    tone([660,880],.09);$("#fb").innerHTML=`<b>${W[last].t}</b> = ${W[last].id}`;
+  });
+}
+
+/* ---------- game ---------- */
+let G;
+function startGame(mode){
+  G={mode,i:0,score:0,n:8,q:[]};
+  const pool=keys(unit);
+  if(mode==="listen"){G.q=shuf(pool).map(k=>({ans:k,opts:shuf([k,...shuf(pool.filter(x=>x!==k)).slice(0,3)])}))}
+  else{
+    const all=Object.keys(W),gs=[...new Set(pool.map(k=>W[k].g))].filter(g=>pool.filter(k=>W[k].g===g).length>=3);
+    for(let i=0;i<G.n;i++){
+      const g=gs[i%gs.length],same=shuf(all.filter(k=>W[k].g===g&&W[k].u===unit)).slice(0,3);
+      const odd=shuf(all.filter(k=>W[k].g!==g))[0];
+      G.q.push({ans:odd,g,opts:shuf([...same,odd])});
+    }
+    G.q=shuf(G.q);
+  }
+  G.n=Math.min(8,G.q.length);G.q=G.q.slice(0,G.n);
+  round();
+}
+function round(){
+  const q=G.q[G.i],odd=G.mode==="odd";
+  const head=`${topbar(`<span class="pill">⭐ ${G.score}</span><span class="pill">Soal ${G.i+1}/${G.n}</span>`)}`;
+  app.innerHTML=head+(odd?
+   `<h2 class="center">Mana yang janggal? 🤔</h2><p class="sub">3 kartu sejenis, 1 kartu berbeda. Klik yang berbeda!</p>`:
+   `<h2 class="center">Dengarkan, lalu pilih gambar yang benar!</h2>
+    <button class="btn blue speaker" id="spk" aria-label="Putar suara">🔊</button>`)+
+  `<div class="grid g4">${q.opts.map(k=>cardHTML(k,odd?"":"hide")).join("")}</div>
+   <div class="fb" id="fb">${odd?"Ayo cari yang berbeda!":"Tekan speaker untuk mendengar lagi"}</div>
+   <div class="center" id="nx"></div>`;
+  $("#home").onclick=modeScreen;
+  if(!odd){$("#spk").onclick=()=>say(W[q.ans].t);setTimeout(()=>say(W[q.ans].t),350)}
+  app.querySelectorAll(".card").forEach(c=>c.onclick=()=>answer(c));
+}
+function answer(c){
+  const q=G.q[G.i],k=c.dataset.k,odd=G.mode==="odd",right=k===q.ans;
+  app.querySelectorAll(".card").forEach(x=>{x.disabled=true;x.classList.remove("hide")});
+  c.classList.add(right?"ok":"no",right?"bounce":"shake");
+  if(!right)app.querySelector(`[data-k="${q.ans}"]`).classList.add("ok");
+  if(right){G.score++;happy();burst(c)}else oops();
+  say(W[q.ans].t);
+  let msg;
+  if(odd){
+    const o=W[q.ans].t,gn=GS[q.g];
+    msg=`${right?"🎉 Hebat!":"Hampir!"} <b>${o}</b> (${W[q.ans].id}) adalah ${GS[W[q.ans].g]}, sedangkan tiga kartu lainnya adalah ${gn}.`;
+  }else msg=`${right?"🎉 Benar!":"Ups!"} Jawabannya <b>${W[q.ans].t}</b> = ${W[q.ans].id}`;
+  $("#fb").innerHTML=msg;
+  $("#nx").innerHTML=`<button class="btn mint" id="next">${G.i+1<G.n?"Lanjut ➜":"Lihat Hasil 🏆"}</button>`;
+  $("#next").onclick=()=>{G.i++;G.i<G.n?round():finish()};
+}
+function finish(){
+  const s=G.score,st=s>=G.n-1?3:s>=G.n*.6?2:1;rec(unit,G.mode,st);
+  win();setTimeout(()=>{for(let i=0;i<4;i++)setTimeout(()=>burst($(".trophy")),i*300)},200);
+  app.innerHTML=`${topbar()}
+  <div class="center"><div class="trophy">🏆</div>
+  <h1>${st==3?"Luar biasa!":st==2?"Bagus sekali!":"Ayo coba lagi!"}</h1>
+  <div class="stars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div>
+  <h2>Skor: ${s} dari ${G.n}</h2>
+  ${badge(unit)?`<p class="sub">Lencana materi ini: <span style="font-size:40px">${badge(unit)}</span></p>`:""}
+  <div class="row"><button class="btn mint" id="again">🔁 Main Lagi</button><button class="btn yellow" id="m">🏠 Menu Utama</button></div></div>`;
+  $("#home").onclick=modeScreen;$("#m").onclick=menu;
+  $("#again").onclick=()=>startGame(G.mode);
+  say(st==3?"Great job!":"Good try!",.9);
+}
+menu();
+</script>
+</body>
+</html>
