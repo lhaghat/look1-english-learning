@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Let’s Learn English! – My Town &amp; Homes</title>
-<meta name="claude:search" content="Aplikasi web belajar kosakata Bahasa Inggris untuk anak SD, adaptasi tema Look 1: Things for School, Toys, People, My Family, Eat and Drink, My Body, Homes, My Town, On the Farm, My Clothes, Beach Vacations, Free Time, dan Colors. Anak membuka flashcard bersuara, bermain Odd-One-Out dan Dengar &amp; Pilih, lalu mengumpulkan bintang. Tampilan pastel ceria dengan gambar emoji besar. Mirip aplikasi flashcard dan kuis kosakata anak.">
+<title>Let’s Learn English! – Look 1 &amp; Look 2</title>
+<meta name="claude:search" content="Aplikasi web belajar kosakata Bahasa Inggris untuk anak SD, adaptasi buku Look 1 dan Look 2 dengan latihan grammar berupa dialog dan pilihan ganda. Tema Look 1: Things for School, Toys, People, My Family, Eat and Drink, My Body, Homes, My Town, On the Farm, My Clothes, Beach Vacations, Free Time, dan Colors. Anak membuka flashcard bersuara, bermain Odd-One-Out dan Dengar &amp; Pilih, lalu mengumpulkan bintang. Tampilan pastel ceria dengan gambar emoji besar. Mirip aplikasi flashcard dan kuis kosakata anak.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -72,7 +72,21 @@ p.sub{text-align:center;color:var(--muted);margin:0 0 16px}
 @keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(360deg);opacity:0}}
 .trophy{font-size:96px;animation:bounce 1.2s infinite}
 @media(prefers-reduced-motion:reduce){.bounce,.shake,.trophy{animation:none}.fly{display:none}}
+.bub{max-width:88%;margin:10px 0;padding:12px 16px;border:3px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 4px 0 var(--line);cursor:pointer;animation:pop .35s}
+.bub.t{background:var(--blue);margin-right:auto}.bub.s{background:var(--mint);margin-left:auto}
+.bub.n{background:var(--yellow);max-width:100%;cursor:default;line-height:1.5}
+.bub .who{font-size:14px;font-weight:600;opacity:.75;display:block}
+.bub .en{font-size:clamp(20px,4vw,26px);font-weight:600}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:760px;margin:12px auto}
+.ans{text-align:left;font-size:clamp(20px,4vw,26px)}.ans.ok{background:var(--good)}.ans.no{background:var(--bad)}
+.qbox{font-size:clamp(22px,4.5vw,30px);font-weight:600;text-align:center;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+.inp{font:inherit;font-size:20px;width:100%;padding:12px 14px;margin-top:6px;border:3px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);font-size:16px}.tbl th,.tbl td{border:2px solid var(--line);padding:8px;text-align:center}.tbl td:first-child{text-align:left;font-weight:600}
+.scroll{overflow-x:auto;margin:10px 0}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -98,8 +112,16 @@ D("2","toy",[["Ball","Bola","🏀"],["Bat","Pemukul","🏏"],["Doll","Boneka","�
 D("3","person",[["Boy","Anak laki-laki","👦"],["Girl","Anak perempuan","👧"],["Student","Murid","🧑‍🎓"],["Classmate","Teman sekelas","👫"],["Friend","Teman","🧑‍🤝‍🧑"],["Man","Laki-laki dewasa","👨"],["Woman","Perempuan dewasa","👩"],["Teacher","Guru","🧑‍🏫"]]);
 D("4","family",[["Grandpa","Kakek","👴"],["Grandma","Nenek","👵"],["Dad","Ayah","👨‍🦱"],["Mom","Ibu","👩‍🦰"],["Uncle","Paman","🧔"],["Aunt","Bibi","👱‍♀️"],["Baby","Bayi","👶"],["Me","Aku","🙋"],["Cousin","Sepupu","🧒"]]);
 D("10","food",[["Banana","Pisang","🍌"],["Bread","Roti","🍞"],["Candy","Permen","🍬"],["Lemon","Lemon","🍋"],["Milk","Susu","🥛"],["Potato","Kentang","🥔"],["Rice","Nasi","🍚"],["Tomato","Tomat","🍅"],["Water","Air putih","💧"]]);
-const GS={school:"benda sekolah",toy:"mainan",family:"anggota keluarga",food:"makanan atau minuman",town:"tempat di kota",room:"ruangan di rumah",thing:"benda di rumah",body:"bagian tubuh",animal:"hewan",person:"orang",clothes:"pakaian",beach:"hal di pantai",act:"kegiatan",color:"warna"};
-const UN={"1":{name:"Things for School",e:"🎒"},"2":{name:"Toys",e:"🧸"},"3":{name:"People",e:'<img class="unit-art" src="people.svg" alt="">'},"4":{name:"My Family",e:"👨‍👩‍👧"},"10":{name:"Eat and Drink",e:"🍎"},"5":{name:"My Body",e:"🧍"},"6":{name:"Homes",e:"🏠"},"7":{name:"My Town",e:"🏙️"},"8":{name:"On the Farm",e:"🚜"},"9":{name:"My Clothes",e:"👕"},"11":{name:"Beach Vacations",e:"🏖️"},"12":{name:"Free Time",e:"🪁"},c:{name:"Colors",e:"🌈"}};
+const TAB=svg('<rect x="10" y="6" width="44" height="52" rx="7" fill="#bfe3ff"/><circle cx="32" cy="50" r="2.5" fill="#3b3358"/>'),BALC=svg('<rect x="6" y="30" width="52" height="6" fill="#ffd978"/><path d="M12 36v18M22 36v18M32 36v18M42 36v18M52 36v18"/><rect x="6" y="54" width="52" height="5" fill="#ffd978"/>'),BOOKC=svg('<rect x="10" y="6" width="44" height="52" rx="3" fill="#dccfff"/><path d="M10 24h44M10 41h44"/><rect x="16" y="10" width="6" height="12" fill="#ff9ec4"/><rect x="25" y="12" width="6" height="10" fill="#8fd3ff"/><rect x="34" y="10" width="6" height="12" fill="#ffd978"/><rect x="18" y="28" width="6" height="11" fill="#b8f0c8"/><rect x="28" y="28" width="6" height="11" fill="#ff9ec4"/>'),FLOOR=svg('<path d="M14 26h36l12 32H2z" fill="#ffd7bd"/><path d="M32 26v32M23 26L14 58M41 26l9 32M7 42h50"/>'),RUG=svg('<rect x="6" y="18" width="52" height="30" rx="6" fill="#ff9ec4"/><rect x="14" y="25" width="36" height="16" rx="4" fill="#fff6e9"/><path d="M6 52v6M18 52v6M32 52v6M46 52v6M58 52v6"/>');
+D("L2-1","subject",[["English","Bahasa Inggris","🔤"],["Gym","Olahraga (senam)","🤸"],["Math","Matematika","➗"],["Music","Musik","🎵"],["Reading","Membaca","📖"],["Science","IPA / Sains","🔬"]]);
+D("L2-2","things",[["Bike","Sepeda","🚲"],["Building bricks","Balok susun","🧱"],["Camera","Kamera","📷"],["Guitar","Gitar","🎸"],["Markers","Spidol","🖍️"],["Robot","Robot","🤖"],["Skateboard","Papan seluncur","🛹"],["Tablet","Tablet",TAB]]);
+D("L2-3","home",[["Armchair","Kursi santai","🪑"],["Balcony","Balkon",BALC],["Bookcase","Rak buku",BOOKC],["Dining room","Ruang makan","🍽️"],["Door","Pintu","🚪"],["Floor","Lantai",FLOOR],["Mirror","Cermin","🪞"],["Rug","Karpet",RUG],["Window","Jendela","🪟"]]);
+D("L2-4","sport",[["Baseball","Bisbol","⚾"],["Basketball","Bola basket","🏀"],["Hockey","Hoki","🏒"],["Tennis","Tenis","🎾"]]);
+D("L2-4","move",[["Bounce","Memantulkan","⛹️"],["Catch","Menangkap","🧤"],["Hit","Memukul","🏏"],["Jump","Melompat","🤸"],["Kick","Menendang","⚽"],["Throw","Melempar","🤾"]]);
+D("L2-5","job",[["Builder","Tukang bangunan","👷"],["Doctor","Dokter","🧑‍⚕️"],["Farmer","Petani","🧑‍🌾"],["Soccer player","Pemain sepak bola","🏃"],["Taxi driver","Sopir taksi","🚖"]]);
+D("L2-5","work",[["Build","Membangun","🏗️"],["Help","Membantu","🤝"],["Grow","Menanam","🌱"],["Score goals","Mencetak gol","🥅"],["Drive","Mengemudi","🚗"]]);
+const GS={subject:"pelajaran",things:"barang milikku",home:"bagian rumah",sport:"olahraga",move:"gerakan",job:"pekerjaan",work:"kegiatan di tempat kerja",school:"benda sekolah",toy:"mainan",family:"anggota keluarga",food:"makanan atau minuman",town:"tempat di kota",room:"ruangan di rumah",thing:"benda di rumah",body:"bagian tubuh",animal:"hewan",person:"orang",clothes:"pakaian",beach:"hal di pantai",act:"kegiatan",color:"warna"};
+const UN={"L2-1":{name:"Back to School",e:"🎒"},"L2-2":{name:"My Things",e:"🎸"},"L2-3":{name:"At Home",e:"🪟"},"L2-4":{name:"Let’s Play!",e:"⚾"},"L2-5":{name:"At Work",e:"👷"},"1":{name:"Things for School",e:"🎒"},"2":{name:"Toys",e:"🧸"},"3":{name:"People",e:'<img class="unit-art" src="people.svg" alt="">'},"4":{name:"My Family",e:"👨‍👩‍👧"},"10":{name:"Eat and Drink",e:"🍎"},"5":{name:"My Body",e:"🧍"},"6":{name:"Homes",e:"🏠"},"7":{name:"My Town",e:"🏙️"},"8":{name:"On the Farm",e:"🚜"},"9":{name:"My Clothes",e:"👕"},"11":{name:"Beach Vacations",e:"🏖️"},"12":{name:"Free Time",e:"🪁"},c:{name:"Colors",e:"🌈"}};
 const ORDER=["1","2","3","4","5","6","7","8","9","10","11","12","c"],CL=["blue","pink","mint","lilac","yellow"];
 const $=s=>document.querySelector(s), app=$("#app");
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -108,11 +130,18 @@ let unit="7", speed=.9;
 /* ---------- progres (tersimpan di browser/HP ini) ---------- */
 const KEY="lookKosakata.v1";let PR={};
 try{PR=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){PR={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(PR))}catch(e){}};
+let sb=null,USER=null,CH=null,KIDS=[],RES=[];
+const SB_URL="https://bqkqwpkuzxibjiioenkw.supabase.co",SB_KEY="sb_publishable_lR9DXQ1qPclA4QmJLjt2BA__0GTkvRD";
+try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
+const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const save=()=>{if(CH)return;try{localStorage.setItem(KEY,JSON.stringify(PR))}catch(e){}};
 const best=(u,m)=>(PR[u]&&PR[u][m])||0;
-function rec(u,m,st){PR[u]=PR[u]||{};if(st>(PR[u][m]||0))PR[u][m]=st;save()}
-function badge(u){const o=best(u,"odd"),l=best(u,"listen");
- if(o==3&&l==3)return"🥇";if(o>=2&&l>=2)return"🥈";if(o||l)return"🥉";return PR[u]&&PR[u].learn?"🌱":""}
+function rec(u,m,st,sc,tot){PR[u]=PR[u]||{};
+ if(m==="learn"){if(PR[u].learn)return;PR[u].learn=1}else if(st>(PR[u][m]||0))PR[u][m]=st;
+ if(CH)push({child_id:CH.id,book:u.startsWith("L2-")?"2":"1",unit_id:u,mode:m,score:sc||0,total:tot||0,stars:st,played_at:new Date().toISOString()});else save()}
+const MODES=u=>["odd","listen"].concat(typeof GR!=="undefined"&&GR[u]?["gram"]:[]);
+function badge(u){const v=MODES(u).map(m=>best(u,m));
+ if(v.every(x=>x==3))return"🥇";if(v.every(x=>x>=2))return"🥈";if(v.some(x=>x))return"🥉";return PR[u]&&PR[u].learn?"🌱":""}
 const stars=n=>"⭐".repeat(n)+"☆".repeat(3-n);
 
 /* ---------- suara ---------- */
@@ -134,6 +163,7 @@ function tone(freqs,dur=.14,type="triangle"){
 }
 const happy=()=>tone([523,659,784,1047]), oops=()=>tone([300,220],.18,"sine"), win=()=>tone([523,659,784,659,784,1047,1319],.15);
 function burst(el){
+  if(!el)return;
   const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   for(let i=0;i<12;i++){const s=document.createElement("span");s.className="fly";s.textContent=["⭐","🌟","✨"][i%3];
    s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",(Math.random()*320-160)+"px");s.style.setProperty("--dy",(Math.random()*-260-20)+"px");
@@ -142,28 +172,39 @@ function burst(el){
 const cardHTML=(k,extra="")=>`<button class="card ${extra}" data-k="${k}" style="--c:var(${W[k].c})"><span class="pic" aria-hidden="true">${W[k].e}</span><span class="w">${W[k].t}</span></button>`;
 
 /* ---------- menu ---------- */
+const ORDERS={"1":ORDER,"2":["L2-1","L2-2","L2-3","L2-4","L2-5"]};
+const UL=u=>u==="c"?"":"Unit "+u.replace("L2-","");
+const got=u=>MODES(u).reduce((a,m)=>a+best(u,m),0);
+let lvl=(()=>{try{return localStorage.getItem("lookLvl")||"1"}catch(e){return"1"}})();
 function menu(){
   speechSynthesis&&speechSynthesis.cancel();
   app.innerHTML=`
-  <h1> Let’s Learn English!</h1>
-  <p class="sub">Belajar kosakata seru • Look 1</p>
+  <h1>${CH?"Halo, "+esc(CH.nickname)+"! 👋":" Let’s Learn English!"}</h1>
+  <p class="sub">Belajar kosakata seru • Look ${lvl}</p>${acct()}
+  <div class="row">${["1","2"].map(l=>`<button class="btn ${l==lvl?"sel":l=="1"?"blue":"mint"}" data-l="${l}">${l=="1"?"📘":"📗"} Look ${l}</button>`).join("")}</div>
   <h2 class="center">1. Pilih materi</h2>
-  <div class="grid">${ORDER.map((u,i)=>UN[u]?`<button class="btn unit ${CL[i%5]}" data-u="${u}"><span class="big">${UN[u].e}</span>${u=="c"?"":"Unit "+u+"<br>"}${UN[u].name}<span class="mini">${best(u,"odd")+best(u,"listen")>0?(best(u,"odd")+best(u,"listen"))+"/6 ⭐":"Belum main"}</span><span class="bdg">${badge(u)}</span></button>`:`<button class="btn unit" disabled><span class="big">🔒</span>Unit ${u}<br>Segera hadir</button>`).join("")}</div><p class="center"><button class="btn" id="rst" style="font-size:15px;min-height:44px;padding:8px 16px">🗑️ Hapus progres</button></p>`;
-  $("#rst").onclick=function(){if(this.dataset.s){PR={};save();menu()}else{this.dataset.s=1;this.textContent="Yakin? Tekan lagi untuk hapus"}};
+  <div class="grid">${ORDERS[lvl].map((u,i)=>UN[u]?`<button class="btn unit ${CL[i%5]}" data-u="${u}"><span class="big">${UN[u].e}</span>${UL(u)?UL(u)+"<br>":""}${UN[u].name}<span class="mini">${got(u)>0?got(u)+"/"+MODES(u).length*3+" ⭐":"Belum main"}</span><span class="bdg">${badge(u)}</span></button>`:`<button class="btn unit" disabled><span class="big">🔒</span>${UL(u)}<br>Segera hadir</button>`).join("")}</div>${CH?"":'<p class="center"><button class="btn" id="rst" style="font-size:15px;min-height:44px;padding:8px 16px">🗑️ Hapus progres</button></p>'}`;
+  if($("#rst"))$("#rst").onclick=function(){if(this.dataset.s){PR={};save();menu()}else{this.dataset.s=1;this.textContent="Yakin? Tekan lagi untuk hapus"}};
+  if($("#who"))$("#who").onclick=kidScreen;
+  if($("#rap"))$("#rap").onclick=rapor;
+  if($("#login"))$("#login").onclick=()=>{try{localStorage.removeItem("lookGuest")}catch(e){}authScreen("in")};
+  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=b.dataset.l;try{localStorage.setItem("lookLvl",lvl)}catch(e){}menu()});
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{unit=b.dataset.u;modeScreen()});
 }
 function modeScreen(){
   speechSynthesis&&speechSynthesis.cancel();
+  const lab=unit==="c"?"":(unit.startsWith("L2-")?"Look 2 • ":"")+UL(unit)+": ";
   app.innerHTML=`<div class="top"><button class="btn" id="back">⬅ Ganti Materi</button></div>
-  <h1>${UN[unit].e} ${unit=="c"?"":"Unit "+unit+": "}${UN[unit].name}</h1>
+  <h1>${UN[unit].e} ${lab}${UN[unit].name}</h1>
   <h2 class="center">2. Pilih cara bermain</h2>
   <div class="modes">
     <button class="btn mint" data-m="learn"><span class="ico">🃏</span><span>Belajar Kosakata<small>Kartu bergambar + suara</small></span></button>
     <button class="btn pink" data-m="odd"><span class="ico">🔍</span><span>Game 1: Odd-One-Out<small>Cari yang janggal • ${stars(best(unit,"odd"))}</small></span></button>
     <button class="btn lilac" data-m="listen"><span class="ico">👂</span><span>Game 2: Dengar &amp; Pilih<small>Dengar lalu pilih gambarnya • ${stars(best(unit,"listen"))}</small></span></button>
+    ${GR[unit]?`<button class="btn yellow" data-m="gram"><span class="ico">✏️</span><span>Game 3: Grammar<small>Dialog + latihan a atau b • ${stars(best(unit,"gram"))}</small></span></button>`:""}
   </div>`;
   $("#back").onclick=menu;
-  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>({learn,odd:()=>startGame("odd"),listen:()=>startGame("listen")})[b.dataset.m]());
+  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>({learn,odd:()=>startGame("odd"),listen:()=>startGame("listen"),gram:gIntro})[b.dataset.m]());
 }
 const topbar=(extra="")=>`<div class="top"><button class="btn" id="home">⬅ Mode</button><span class="pill">${UN[unit].e} ${UN[unit].name}</span>${extra}</div>`;
 
@@ -188,17 +229,264 @@ function learn(){
   });
 }
 
+/* ---------- grammar: data per unit (tambah unit baru di sini) ---------- */
+const picE=(e,c)=>`<div class="card" style="--c:var(${c});width:min(190px,60%);margin:8px auto;cursor:default"><span class="pic" aria-hidden="true">${e}</span></div>`;
+const picBox=k=>picE(W[k].e,W[k].c);
+const GR={"1":{
+ title:"What’s this? • Is it a …?",
+ dlg:[
+  {w:"n",x:"Hari ini kita belajar menanyakan benda 🎒 Ketuk gelembung percakapan untuk mendengar suaranya!"},
+  {w:"t",p:"1Bag",x:"What’s this?"},{w:"s",x:"It’s a bag."},
+  {w:"n",x:"<b>What’s this?</b> = <i>Ini apa?</i><br>Jawab dengan <b>It’s a</b> + nama benda. <b>It’s</b> = <b>It is</b> (ini adalah)."},
+  {w:"s",p:"1Pen",x:"What’s this?"},{w:"t",x:"It’s a pen."},
+  {w:"n",x:"Sebelum benda kita pakai <b>a</b>. Kalau kata benda diawali huruf <b>a, i, u, e, o</b>, pakai <b>an</b>. Contoh: <b>an eraser</b>."},
+  {w:"t",p:"1Eraser",x:"What’s this?"},{w:"s",x:"It’s an eraser."},
+  {w:"t",p:"1Book",x:"Is it a pencil?"},{w:"s",x:"No, it isn’t. It’s a book."},
+  {w:"n",x:"<b>Is it a …?</b> = <i>Apakah ini …?</i><br>Jawabannya: <b>Yes, it is.</b> (Ya, benar) atau <b>No, it isn’t.</b> (Bukan)."},
+  {w:"t",p:"1Ruler",x:"Is it a ruler?"},{w:"s",x:"Yes, it is."},
+  {w:"n",x:"Sekarang giliran kamu! Pilih jawaban <b>a</b> atau <b>b</b> ✏️"}],
+ qs(){
+  const pool=shuf(keys("1")),N=k=>W[k].t.toLowerCase(),V=k=>/^[aeiou]/i.test(W[k].t),A=k=>(V(k)?"an ":"a ")+N(k);
+  return [1,2,3,4,1,2,5,3].map((t,i)=>{
+   const k=pool[i%pool.length],o=pool[(i+3)%pool.length];
+   if(t==1||t==5)return{h:t==1?"Apa jawabannya?":"Pilih kalimat yang benar",pic:k,q:"What’s this?",say:"What’s this?",o:shuf([{t:`It’s ${A(k)}.`,ok:1},{t:t==1?`It’s ${A(o)}.`:`It ${A(k)}.`}]),full:`It’s ${A(k)}.`,why:t==1?`Ini <b>${W[k].t}</b> (${W[k].id}). Jawabannya: It’s ${A(k)}.`:`<b>It’s</b> = It is, jadi harus ada <b>’s</b>: It’s ${A(k)}.`};
+   if(t==2)return{h:"Ya atau bukan?",pic:k,q:`Is it ${A(o)}?`,say:`Is it ${A(o)}?`,o:shuf([{t:"Yes, it is."},{t:"No, it isn’t.",ok:1}]),full:`No, it isn’t. It’s ${A(k)}.`,why:`Gambarnya ${N(k)}, bukan ${N(o)}. Jadi: <b>No, it isn’t.</b>`};
+   if(t==3)return{h:"Ya atau bukan?",pic:k,q:`Is it ${A(k)}?`,say:`Is it ${A(k)}?`,o:shuf([{t:"Yes, it is.",ok:1},{t:"No, it isn’t."}]),full:"Yes, it is.",why:`Benar, ini memang ${N(k)}. Jadi: <b>Yes, it is.</b>`};
+   const v=pool.find(V)||k,art=V(v)?"an":"a";
+   return{h:"Pilih a atau an",pic:v,q:`It’s ___ ${N(v)}.`,o:shuf([{t:"a",ok:art=="a"},{t:"an",ok:art=="an"}]),full:`It’s ${A(v)}.`,why:`<b>${N(v)}</b> diawali huruf <b>${N(v)[0]}</b>. ${V(v)?"Huruf vokal (a, i, u, e, o) → pakai <b>an</b>.":"Bukan huruf vokal → pakai <b>a</b>."}`};
+  });
+ }}};
+GR["2"]={
+ title:"Is this your …?",
+ dlg:[
+  {w:"n",x:"Sekarang kita belajar menanyakan <b>milik orang lain</b> 🧸 Ketuk gelembung percakapan untuk mendengar suaranya!"},
+  {w:"t",p:"2Doll",x:"Is this your doll, Olga?"},{w:"s",x:"Yes, it is."},
+  {w:"n",x:"<b>Is this your …?</b> = <i>Apakah ini … milikmu?</i><br><b>your</b> = milikmu. Jawab: <b>Yes, it is.</b> (Ya, benar) atau <b>No, it isn’t.</b> (Bukan)."},
+  {w:"t",p:"1Book",x:"Is this your book?"},{w:"s",x:"Yes, it is."},
+  {w:"t",pe:"🔵",x:"Is this your marble?"},{w:"s",x:"No, it isn’t."},
+  {w:"n",x:"<b>isn’t</b> = <b>is not</b>. Hati-hati: pakai <b>your</b> (milikmu), bukan <i>you</i> (kamu)."},
+  {w:"t",p:"2Teddy bear",x:"Is this your teddy bear?"},{w:"s",x:"Yes, it is."},
+  {w:"n",x:"Sekarang giliran kamu! Pilih jawaban <b>a</b> atau <b>b</b> ✏️"}],
+ qs(){
+  const pool=shuf(keys("2")),N=k=>W[k].t.toLowerCase();
+  return [1,2,3,1,2,4,2,1].map((t,i)=>{
+   const own=shuf(pool).slice(0,3),rest=pool.filter(x=>!own.includes(x)),note=`Mainan Olga: <b>${own.map(N).join(", ")}</b>`;
+   const yes=own[0],no=rest[i%rest.length];
+   if(t==1)return{h:"Ya atau bukan?",note,pic:yes,q:`Is this your ${N(yes)}, Olga?`,say:`Is this your ${N(yes)}, Olga?`,o:shuf([{t:"Yes, it is.",ok:1},{t:"No, it isn’t."}]),full:"Yes, it is.",why:`Olga punya ${N(yes)}, jadi: <b>Yes, it is.</b>`};
+   if(t==2)return{h:"Ya atau bukan?",note,pic:no,q:`Is this your ${N(no)}, Olga?`,say:`Is this your ${N(no)}, Olga?`,o:shuf([{t:"Yes, it is."},{t:"No, it isn’t.",ok:1}]),full:"No, it isn’t.",why:`Olga tidak punya ${N(no)}, jadi: <b>No, it isn’t.</b>`};
+   if(t==3)return{h:"Pilih pertanyaan yang benar",pic:yes,q:"Which question is correct?",o:shuf([{t:`Is this your ${N(yes)}?`,ok:1},{t:`Is this you ${N(yes)}?`}]),full:`Is this your ${N(yes)}?`,why:`<b>your</b> = milikmu, bukan <i>you</i> (kamu). Yang benar: Is this your ${N(yes)}?`};
+   return{h:"Pilih jawaban yang benar",note,pic:no,q:`Is this your ${N(no)}, Olga?`,say:`Is this your ${N(no)}, Olga?`,o:shuf([{t:"No, it isn’t.",ok:1},{t:"No, it is."}]),full:"No, it isn’t.",why:`Jawaban “tidak” adalah <b>No, it isn’t.</b> (isn’t = is not).`};
+  });
+ }};
+GR["3"]={
+ title:"Who’s this? • Is he/she …?",
+ dlg:[
+  {w:"n",x:"Hari ini kita belajar menanyakan <b>siapa seseorang</b> 👦👧 Ketuk gelembung percakapan untuk mendengar suaranya!"},
+  {w:"t",pe:"👦",x:"Who’s this?"},{w:"s",x:"This is Dan. He’s a boy."},
+  {w:"n",x:"<b>Who’s this?</b> = <i>Ini siapa?</i> (<b>Who’s</b> = Who is).<br>Jawab: <b>This is</b> + nama. Lalu tambahkan <b>He’s a …</b> atau <b>She’s a …</b>."},
+  {w:"s",pe:"👧",x:"Who’s this?"},{w:"t",x:"This is Mia. She’s a girl."},
+  {w:"n",x:"<b>he</b> = dia laki-laki (boy, man). <b>she</b> = dia perempuan (girl, woman).<br><b>He’s</b> = He is, <b>She’s</b> = She is."},
+  {w:"t",pe:"👨‍🏫",x:"Is he a teacher?"},{w:"s",x:"Yes, he is."},
+  {w:"t",pe:"👩",x:"Is she your classmate?"},{w:"s",x:"No, she isn’t. She’s a woman."},
+  {w:"n",x:"<b>Is he …?</b> / <b>Is she …?</b> = <i>Apakah dia …?</i><br>Jawab: <b>Yes, he is.</b> / <b>No, he isn’t.</b> Untuk perempuan: <b>Yes, she is.</b> / <b>No, she isn’t.</b>"},
+  {w:"n",x:"Sekarang giliran kamu! Pilih jawaban <b>a</b> atau <b>b</b> ✏️"}],
+ qs(){
+  const C=[{n:"Dan",e:"👦",p:"he",r:["boy"],cm:1},{n:"Mia",e:"👧",p:"she",r:["girl"],cm:1},{n:"Tom",e:"👨",p:"he",r:["man"]},{n:"Sara",e:"👩",p:"she",r:["woman"]},{n:"Mr. Budi",e:"👨‍🏫",p:"he",r:["teacher","man"]},{n:"Ms. Rina",e:"👩‍🏫",p:"she",r:["teacher","woman"]}];
+  const P=c=>c.p==="he"?"He":"She",X=c=>c.p==="he"?"She":"He",pool=shuf(C);
+  const other=c=>shuf((c.p==="he"?["boy","man","teacher"]:["girl","woman","teacher"]).filter(x=>!c.r.includes(x)))[0];
+  const base=c=>({pe:c.e,pc:c.p==="she"?"--pink":"--blue"});
+  return [1,3,4,2,5,6,3,5].map((t,i)=>{
+   let c=pool[i%pool.length];
+   if(t==5)c=shuf(C.filter(x=>i%2?!x.cm:x.cm))[0];
+   const b=base(c),role=c.r[0],ot=other(c);
+   if(t==1){const ok=`This is ${c.n}. ${P(c)}’s a ${role}.`;return{...b,h:"Siapa ini?",q:"Who’s this?",say:"Who’s this?",o:shuf([{t:ok,ok:1},{t:`This is ${c.n}. ${X(c)}’s a ${role}.`}]),full:ok,why:`${c.n} ${c.p==="he"?"laki-laki":"perempuan"}, jadi pakai <b>${P(c)}’s</b>.`}}
+   if(t==2)return{...b,h:"Pilih he atau she",q:`This is ${c.n}. ___ a ${role}.`,o:shuf([{t:`${P(c)}’s`,ok:1},{t:`${X(c)}’s`}]),full:`This is ${c.n}. ${P(c)}’s a ${role}.`,why:`<b>he</b> untuk laki-laki, <b>she</b> untuk perempuan. ${c.n} → <b>${P(c)}’s</b>.`};
+   if(t==3)return{...b,h:"Ya atau bukan?",q:`Is ${c.p} a ${role}?`,say:`Is ${c.p} a ${role}?`,o:shuf([{t:`Yes, ${c.p} is.`,ok:1},{t:`No, ${c.p} isn’t.`}]),full:`Yes, ${c.p} is.`,why:`${c.n} memang ${role}. Jawab: <b>Yes, ${c.p} is.</b>`};
+   if(t==4)return{...b,h:"Ya atau bukan?",q:`Is ${c.p} a ${ot}?`,say:`Is ${c.p} a ${ot}?`,o:shuf([{t:`Yes, ${c.p} is.`},{t:`No, ${c.p} isn’t.`,ok:1}]),full:`No, ${c.p} isn’t. ${P(c)}’s a ${role}.`,why:`${c.n} bukan ${ot}, tapi ${role}. Jawab: <b>No, ${c.p} isn’t.</b>`};
+   if(t==5)return{...b,h:"Ya atau bukan?",note:"Teman sekelasmu adalah anak-anak (boy dan girl).",q:`Is ${c.p} your classmate?`,say:`Is ${c.p} your classmate?`,o:shuf([{t:`Yes, ${c.p} is.`,ok:c.cm?1:0},{t:`No, ${c.p} isn’t.`,ok:c.cm?0:1}]),full:c.cm?`Yes, ${c.p} is.`:`No, ${c.p} isn’t.`,why:c.cm?`${c.n} anak-anak seperti kamu, jadi teman sekelas: <b>Yes, ${c.p} is.</b>`:`${c.n} orang dewasa, bukan teman sekelas: <b>No, ${c.p} isn’t.</b>`};
+   return{...b,h:"Pilih jawaban yang benar",q:`Is ${c.p} a ${ot}?`,say:`Is ${c.p} a ${ot}?`,o:shuf([{t:`No, ${c.p} isn’t.`,ok:1},{t:`No, ${X(c).toLowerCase()} isn’t.`}]),full:`No, ${c.p} isn’t.`,why:`Pertanyaannya tentang <b>${c.p}</b>, jadi jawabannya juga pakai <b>${c.p}</b>.`};
+  });
+ }};
+function gIntro(){
+  const d=GR[unit].dlg;let n=0;
+  app.innerHTML=`<div class="top"><button class="btn" id="home">⬅ Mode</button><span class="pill">✏️ Grammar</span></div>
+  <h2 class="center">${GR[unit].title}</h2><div id="chat"></div><p class="center"><button class="btn mint" id="nxt">Mulai ➜</button></p>`;
+  $("#home").onclick=modeScreen;
+  const plain=h=>h.replace(/<[^>]+>/g,"");
+  $("#nxt").onclick=()=>{
+    if(n>=d.length){startGame("gram");return}
+    const x=d[n++],el=document.createElement("div");
+    el.className="bub "+x.w;
+    el.innerHTML=(x.w=="n"?"":`<span class="who">${x.w=="t"?"👩‍🏫 Teacher":"🧒 Student"} 🔊</span>`)+(x.p?picBox(x.p):x.pe?picE(x.pe,"--blue"):"")+`<span class="en">${x.x}</span>`;
+    if(x.w!="n"){el.onclick=()=>say(plain(x.x));say(plain(x.x))}else tone([660,880],.09);
+    $("#chat").appendChild(el);el.scrollIntoView({behavior:"smooth",block:"center"});
+    $("#nxt").textContent=n>=d.length?"✏️ Mulai Latihan":"Lanjut ➜";
+  };
+}
+function gRound(){
+  const q=G.q[G.i];
+  app.innerHTML=topbar(`<span class="pill">⭐ ${G.score}</span><span class="pill">Soal ${G.i+1}/${G.n}</span>`)+
+  `<h2 class="center">${q.h}</h2>${q.note?`<p class="sub">${q.note}</p>`:""}${q.pe?picE(q.pe,q.pc||"--blue"):picBox(q.pic)}
+   <p class="center"><button class="btn blue" id="spq" style="font-size:clamp(20px,4vw,26px)">${q.say?"🔊 ":""}${q.q}</button></p>
+   <div class="two">${q.o.map((o,i)=>`<button class="btn ans" data-i="${i}"><b>${"ab"[i]}.</b> ${o.t}</button>`).join("")}</div>
+   <div class="fb" id="fb">Pilih a atau b 👆</div><div class="center" id="nx"></div>`;
+  $("#home").onclick=modeScreen;
+  if(q.say){$("#spq").onclick=()=>say(q.say);setTimeout(()=>say(q.say),350)}
+  app.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{
+    const o=q.o[+b.dataset.i];
+    app.querySelectorAll(".ans").forEach((x,i)=>{x.disabled=true;if(q.o[i].ok)x.classList.add("ok")});
+    if(o.ok){G.score++;happy();burst(b)}else{b.classList.add("no","shake");oops()}
+    say(q.full);
+    $("#fb").innerHTML=(o.ok?"🎉 Benar! ":"Ups! ")+q.why;
+    $("#nx").innerHTML=`<button class="btn mint" id="next">${G.i+1<G.n?"Lanjut ➜":"Lihat Hasil 🏆"}</button>`;
+    $("#next").onclick=()=>{G.i++;G.i<G.n?gRound():finish()};
+  });
+}
+
+/* ---------- akun orang tua, profil anak, nilai (Supabase) ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AV=["🦊","🐼","🐯","🐰","🐸","🦁","🐶","🐱","🐵","🦄","🐙","🚀"],MN={odd:"Game 1",listen:"Game 2",gram:"Game 3"};
+const acct=()=>CH?`<div class="row"><button class="btn" id="who">${esc(CH.avatar)} Ganti anak</button><button class="btn blue" id="rap">📊 Nilai</button></div>`:(sb?`<div class="row"><button class="btn" id="login">🔑 Masuk / Daftar</button></div>`:"");
+const QK="lookQueue",qget=()=>{try{return JSON.parse(localStorage.getItem(QK))||[]}catch(e){return[]}},qset=a=>{try{localStorage.setItem(QK,JSON.stringify(a))}catch(e){}};
+async function flush(){
+  if(!sb||!USER)return;const q=qget();if(!q.length)return;
+  try{const {error}=await sb.from("results").insert(q);if(!error)qset([])}catch(e){}
+}
+async function push(row){
+  RES.push(row);
+  try{const {error}=await sb.from("results").insert(row);if(error)throw error}catch(e){qset(qget().concat(row))}
+}
+function derive(){
+  PR={};
+  RES.forEach(r=>{const o=PR[r.unit_id]=PR[r.unit_id]||{};
+    if(r.mode==="learn")o.learn=1;else if(r.stars>(o[r.mode]||0))o[r.mode]=r.stars});
+}
+async function loadKids(){
+  try{const {data,error}=await sb.from("children").select("*").order("created_at");if(error)throw error;KIDS=data||[];return true}catch(e){return false}
+}
+async function pickKid(id){
+  CH=KIDS.find(k=>k.id===id);if(!CH)return kidScreen();
+  try{localStorage.setItem("lookChild",id)}catch(e){}
+  let rows=[];
+  try{const {data}=await sb.from("results").select("*").eq("child_id",id).order("played_at",{ascending:true}).limit(2000);rows=data||[]}catch(e){}
+  RES=rows.concat(qget().filter(r=>r.child_id===id));derive();flush();
+  await maybeMigrate();menu();
+}
+async function maybeMigrate(){
+  const lp=loadLocal(),rows=[];
+  Object.keys(lp).forEach(u=>{if(!UN[u])return;["learn","odd","listen","gram"].forEach(m=>{const v=lp[u][m];
+    if(v)rows.push({child_id:CH.id,book:u.startsWith("L2-")?"2":"1",unit_id:u,mode:m,score:0,total:0,stars:m==="learn"?0:v,played_at:new Date().toISOString()})})});
+  let done=null;try{done=localStorage.getItem("lookMig")}catch(e){}
+  if(!rows.length||RES.length||done)return;
+  try{localStorage.setItem("lookMig","1")}catch(e){}
+  if(confirm("Ada progres bintang di perangkat ini. Pindahkan ke profil "+CH.nickname+"?")){
+    try{const {error}=await sb.from("results").insert(rows);if(!error){RES=rows;derive()}}catch(e){}
+  }
+}
+async function boot(){
+  window.addEventListener("online",flush);
+  if(!sb){menu();return}
+  try{const {data}=await sb.auth.getSession();USER=data.session?data.session.user:null}catch(e){USER=null}
+  if(USER){
+    if(!(await loadKids())){menu();return}
+    let last=null;try{last=localStorage.getItem("lookChild")}catch(e){}
+    if(last&&KIDS.some(k=>k.id===last))return pickKid(last);
+    return kidScreen();
+  }
+  let g=null;try{g=localStorage.getItem("lookGuest")}catch(e){}
+  g?menu():authScreen("in");
+}
+function authScreen(tab){
+  const up=tab==="up";
+  app.innerHTML=`<h1>Let’s Learn English!</h1><p class="sub">Orang tua masuk di sini agar nilai anak tersimpan</p>
+  <div class="row"><button class="btn ${up?"mint":"sel"}" data-t="in">Masuk</button><button class="btn ${up?"sel":"mint"}" data-t="up">Daftar</button></div>
+  <div class="fb" style="text-align:left;max-width:520px">
+   <label>Email orang tua<br><input id="em" class="inp" type="email" autocomplete="email"></label><br><br>
+   <label>Password (minimal 6 karakter)<br><input id="pw" class="inp" type="password" autocomplete="${up?"new-password":"current-password"}"></label>
+   ${up?`<br><br><label style="font-size:16px"><input id="ok" type="checkbox"> Saya orang tua/wali. Saya mengerti aplikasi hanya menyimpan <b>nama panggilan</b> anak dan <b>nilai game</b>.</label>`:""}
+   <p id="msg" style="min-height:24px;margin:10px 0"></p>
+   <p class="center"><button class="btn mint" id="go">${up?"Buat akun":"Masuk"}</button></p></div>
+  <p class="center"><button class="btn" id="guest">👤 Main tanpa akun (nilai hanya di perangkat ini)</button></p>`;
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>authScreen(b.dataset.t));
+  $("#guest").onclick=()=>{try{localStorage.setItem("lookGuest","1")}catch(e){}menu()};
+  const msg=t=>$("#msg").textContent=t;
+  $("#go").onclick=async()=>{
+    const email=$("#em").value.trim(),password=$("#pw").value;
+    if(!email||password.length<6)return msg("Isi email dan password (minimal 6 karakter).");
+    if(up&&!$("#ok").checked)return msg("Centang persetujuan orang tua dulu ya.");
+    $("#go").disabled=true;msg("Sebentar ya…");
+    try{
+      const r=up?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password});
+      if(r.error)throw r.error;
+      if(r.data.session){USER=r.data.session.user;if(await loadKids())kidScreen();else menu()}
+      else{msg("Akun dibuat! Cek email untuk konfirmasi, lalu kembali ke sini dan pilih Masuk.");$("#go").disabled=false}
+    }catch(e){msg("Gagal: "+(e.message||"coba lagi")+" (periksa email, password, dan internet)");$("#go").disabled=false}
+  };
+}
+function kidScreen(){
+  speechSynthesis&&speechSynthesis.cancel();
+  app.innerHTML=`<h1>Siapa yang bermain? 🌈</h1><p class="sub">${esc(USER.email)}</p>
+  ${KIDS.length?"":'<p class="sub">Buat profil anak pertama dulu ya 👇</p>'}
+  <div class="grid">${KIDS.map((k,i)=>`<button class="btn unit ${CL[i%5]}" data-kid="${esc(k.id)}"><span class="big">${esc(k.avatar)}</span>${esc(k.nickname)}</button>`).join("")}
+  <button class="btn unit" id="addk"><span class="big">➕</span>Tambah anak</button></div>
+  <p class="center"><button class="btn" id="out" style="font-size:16px;min-height:44px">Keluar akun</button></p>`;
+  app.querySelectorAll("[data-kid]").forEach(b=>b.onclick=()=>pickKid(b.dataset.kid));
+  $("#addk").onclick=addKidScreen;
+  $("#out").onclick=async()=>{try{await sb.auth.signOut()}catch(e){}
+    USER=null;CH=null;KIDS=[];RES=[];PR=loadLocal();try{localStorage.removeItem("lookChild")}catch(e){}authScreen("in")};
+}
+function addKidScreen(){
+  let av=AV[0];
+  app.innerHTML=`<div class="top"><button class="btn" id="bk">⬅ Kembali</button></div><h1>Profil anak baru</h1>
+  <div class="fb" style="text-align:left;max-width:560px"><label>Nama panggilan (bukan nama lengkap)<br><input id="nn" class="inp" maxlength="20"></label>
+  <p>Pilih avatar:</p><div class="row" id="avs">${AV.map(a=>`<button class="btn ${a==av?"sel":""}" data-a="${a}" style="font-size:34px;min-height:64px">${a}</button>`).join("")}</div>
+  <p style="font-size:15px">Hanya nama panggilan dan nilai game yang disimpan.</p><p id="msg" style="min-height:24px"></p>
+  <p class="center"><button class="btn mint" id="sv">💾 Simpan</button></p></div>`;
+  $("#bk").onclick=kidScreen;
+  app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{av=b.dataset.a;app.querySelectorAll("[data-a]").forEach(x=>x.classList.toggle("sel",x===b))});
+  $("#sv").onclick=async()=>{
+    const nickname=$("#nn").value.trim();
+    if(!nickname||nickname.length>20){$("#msg").textContent="Isi nama panggilan (maksimal 20 huruf).";return}
+    $("#sv").disabled=true;
+    try{const {data,error}=await sb.from("children").insert({parent_id:USER.id,nickname,avatar:av}).select().single();
+      if(error)throw error;await loadKids();pickKid(data.id)}
+    catch(e){$("#msg").textContent="Gagal menyimpan: "+(e.message||"coba lagi");$("#sv").disabled=false}
+  };
+}
+function rapor(){
+  const nm=u=>(u.startsWith("L2-")?"Look 2 • ":"Look 1 • ")+(UL(u)?UL(u)+" ":"")+UN[u].name;
+  const us=[...ORDERS["1"],...ORDERS["2"]].filter(u=>UN[u]&&RES.some(r=>r.unit_id===u&&r.mode!=="learn"));
+  const star=n=>"⭐".repeat(n);
+  const cell=(u,m)=>{const rs=RES.filter(r=>r.unit_id===u&&r.mode===m);if(!rs.length)return"–";
+    const b=rs.reduce((a,r)=>(r.stars>a.stars||(r.stars==a.stars&&r.score>a.score))?r:a);
+    return `${b.total?b.score+"/"+b.total+"<br>":""}${star(b.stars)}<br><small>${rs.length}× main</small>`};
+  const last=RES.filter(r=>r.mode!=="learn").slice(-10).reverse();
+  app.innerHTML=`<div class="top"><button class="btn" id="bk">⬅ Menu</button><span class="pill">${esc(CH.avatar)} ${esc(CH.nickname)}</span></div>
+  <h2 class="center">📊 Nilai terbaik</h2>
+  ${us.length?`<div class="scroll"><table class="tbl"><tr><th>Materi</th><th>Game 1</th><th>Game 2</th><th>Game 3</th></tr>${us.map(u=>`<tr><td>${nm(u)}</td>${["odd","listen","gram"].map(m=>`<td>${cell(u,m)}</td>`).join("")}</tr>`).join("")}</table></div>`:'<p class="sub">Belum ada nilai. Ayo main dulu! 🎮</p>'}
+  ${last.length?`<h2 class="center">Nilai terakhir</h2><div class="fb" style="text-align:left">${last.map(r=>`${new Date(r.played_at).toLocaleDateString("id-ID",{day:"numeric",month:"short"})} • ${nm(r.unit_id)} • ${MN[r.mode]||""} • <b>${r.total?r.score+"/"+r.total:""}</b> ${star(r.stars)}`).join("<br>")}</div>`:""}
+  <p class="center"><button class="btn" id="del" style="font-size:15px;min-height:44px;padding:8px 16px">🗑️ Hapus profil anak ini</button></p>`;
+  $("#bk").onclick=menu;
+  $("#del").onclick=async function(){
+    if(!this.dataset.s){this.dataset.s=1;this.textContent="Yakin? Semua nilai ikut terhapus. Tekan lagi";return}
+    try{await sb.from("children").delete().eq("id",CH.id)}catch(e){}
+    CH=null;RES=[];PR=loadLocal();try{localStorage.removeItem("lookChild")}catch(e){}
+    await loadKids();kidScreen();
+  };
+}
+
 /* ---------- game ---------- */
 let G;
 function startGame(mode){
   G={mode,i:0,score:0,n:8,q:[]};
+  if(mode==="gram"){G.q=GR[unit].qs();G.n=G.q.length;return gRound()}
   const pool=keys(unit);
   if(mode==="listen"){G.q=shuf(pool).map(k=>({ans:k,opts:shuf([k,...shuf(pool.filter(x=>x!==k)).slice(0,3)])}))}
   else{
     const all=Object.keys(W),gs=[...new Set(pool.map(k=>W[k].g))].filter(g=>pool.filter(k=>W[k].g===g).length>=3);
     for(let i=0;i<G.n;i++){
       const g=gs[i%gs.length],same=shuf(all.filter(k=>W[k].g===g&&W[k].u===unit)).slice(0,3);
-      const odd=shuf(all.filter(k=>W[k].g!==g))[0];
+      const odd=shuf(all.filter(k=>W[k].g!==g&&!same.some(x=>W[x].t===W[k].t)))[0];
       G.q.push({ans:odd,g,opts:shuf([...same,odd])});
     }
     G.q=shuf(G.q);
@@ -237,20 +525,21 @@ function answer(c){
   $("#next").onclick=()=>{G.i++;G.i<G.n?round():finish()};
 }
 function finish(){
-  const s=G.score,st=s>=G.n-1?3:s>=G.n*.6?2:1;rec(unit,G.mode,st);
+  const s=G.score,st=s>=G.n-1?3:s>=G.n*.6?2:1;rec(unit,G.mode,st,s,G.n);
   win();setTimeout(()=>{for(let i=0;i<4;i++)setTimeout(()=>burst($(".trophy")),i*300)},200);
   app.innerHTML=`${topbar()}
   <div class="center"><div class="trophy">🏆</div>
   <h1>${st==3?"Luar biasa!":st==2?"Bagus sekali!":"Ayo coba lagi!"}</h1>
   <div class="stars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div>
-  <h2>Skor: ${s} dari ${G.n}</h2>
+  <h2>Skor: ${s} dari ${G.n}</h2>${CH?`<p class="sub">✅ Nilai disimpan untuk ${esc(CH.nickname)}</p>`:""}
   ${badge(unit)?`<p class="sub">Lencana materi ini: <span style="font-size:40px">${badge(unit)}</span></p>`:""}
-  <div class="row"><button class="btn mint" id="again">🔁 Main Lagi</button><button class="btn yellow" id="m">🏠 Menu Utama</button></div></div>`;
+  <div class="row"><button class="btn mint" id="again">🔁 Main Lagi</button>${G.mode==="gram"?`<button class="btn blue" id="gexp">📖 Lihat Penjelasan</button>`:""}<button class="btn yellow" id="m">🏠 Menu Utama</button></div></div>`;
   $("#home").onclick=modeScreen;$("#m").onclick=menu;
   $("#again").onclick=()=>startGame(G.mode);
+  if($("#gexp"))$("#gexp").onclick=gIntro;
   say(st==3?"Great job!":"Good try!",.9);
 }
-menu();
+boot();
 </script>
 </body>
 </html>
